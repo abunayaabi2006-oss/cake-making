@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sweet Oven Bakery</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Poppins,sans-serif;background:#fff7f9;color:#333}
+
+/* NAVBAR */
+nav{
+  background:#ff4d6d;
+  color:white;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:15px 20px;
+  position:sticky;top:0;z-index:1000
+}
+nav h2{font-size:22px}
+nav ul{display:flex;gap:20px;list-style:none}
+nav a{color:white;text-decoration:none;font-weight:500}
+.hamburger{display:none;font-size:26px;cursor:pointer}
+
+/* HERO */
+.hero{
+  background:url('https://images.unsplash.com/photo-1559622214-f8a9850965bb?q=80&w=1200') center/cover no-repeat;
+  height:70vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  color:white;
+  padding:20px
+}
+.hero h1{font-size:42px}
+.hero p{margin:15px 0}
+.hero button{
+  padding:12px 20px;border:none;border-radius:6px;
+  background:#ff4d6d;color:white;font-size:16px;cursor:pointer
+}
+
+/* SECTION TITLE */
+.section{padding:50px 20px;text-align:center}
+.section h2{margin-bottom:25px;font-size:28px}
+
+/* GRID */
+/* Apply hover + touch effect to ALL cards */
+.card{
+  transition: all 0.35s ease;
+  cursor:pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.card:hover{
+  transform: translateY(-10px) scale(1.03);
+  box-shadow:0 20px 35px rgba(0,0,0,0.2);
+  background:#fff0f4;
+}
+.card:active{
+  background:#ffe3ea; /* mobile touch color */
+  transform:scale(0.96);
+}
+.card img{
+  transition:0.4s ease;
+}
+.card:hover img{
+  transform:scale(1.08);
+}
+.card{
+  transition: all 0.35s ease;
+  cursor:pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.card:hover{
+  transform: translateY(-10px) scale(1.03);
+  box-shadow:0 20px 35px rgba(0,0,0,0.2);
+  background:#fff0f4;
+}
+.card:active{
+  background:#ffe3ea; /* touch color */
+  transform:scale(0.97);
+}
+.card:hover img{
+  transform:scale(1.08);
+}
+.card img{
+  transition:0.4s ease;
+}
+.card{
+  transition: all 0.35s ease;
+  cursor:pointer;
+}
+.card:hover{
+  transform: translateY(-10px) scale(1.03);
+  box-shadow:0 20px 35px rgba(0,0,0,0.2);
+}
+.card:hover img{
+  transform:scale(1.08);
+}
+.card img{
+  transition:0.4s ease;
+}
+/* Removed auto scrolling — normal grid layout */
+#cakes .grid{
+  animation:none !important;
+  overflow:visible;
+  white-space:normal;
+}
+
+
+.grid{display:flex;flex-wrap:wrap;gap:25px;justify-content:center}
+.card{
+  width:260px;background:white;border-radius:12px;
+  box-shadow:0 8px 20px rgba(0,0,0,0.1);overflow:hidden
+}
+.card img{width:100%;height:180px;object-fit:cover}
+.card h3{margin-top:10px}
+.card p{padding:0 10px;font-size:14px}
+.card button{
+  margin:15px;padding:8px 15px;border:none;
+  background:#ff4d6d;color:white;border-radius:6px;cursor:pointer
+}
+
+/* ABOUT */
+.about{
+  max-width:900px;margin:auto;line-height:1.7;color:#555
+}
+
+/* FEATURES */
+.feature-box{
+  width:250px;background:white;padding:20px;border-radius:10px;
+  box-shadow:0 5px 15px rgba(0,0,0,0.08);
+  transition: all 0.35s ease;
+  cursor:pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.feature-box:hover{
+  transform: translateY(-8px) scale(1.04);
+  box-shadow:0 18px 30px rgba(0,0,0,0.18);
+  background:#fff0f4;
+}
+.feature-box:active{
+  background:#ffe3ea;
+  transform:scale(0.96);
+}
+.features{display:flex;flex-wrap:wrap;gap:20px;justify-content:center}
+.feature-box{
+  width:250px;background:white;padding:20px;border-radius:10px;
+  box-shadow:0 5px 15px rgba(0,0,0,0.08)
+}
+
+/* TESTIMONIALS */
+.testimonial{
+  background:white;
+  max-width:600px;
+  margin:15px auto;
+  padding:20px;
+  border-radius:10px;
+  box-shadow:0 5px 15px rgba(0,0,0,0.1);
+  transition: all 0.35s ease;
+  cursor:pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.testimonial:hover{
+  transform: translateY(-8px) scale(1.03);
+  box-shadow:0 18px 30px rgba(0,0,0,0.18);
+  background:#fff0f4;
+}
+.testimonial:active{
+  background:#ffe3ea;
+  transform:scale(0.97);
+}
+
+/* CONTACT */
+form{max-width:450px;margin:auto}
+input,textarea{
+  width:100%;padding:10px;margin:8px 0;border-radius:6px;border:1px solid #ccc
+}
+textarea{height:100px}
+
+/* FOOTER */
+footer{
+  background:#ff4d6d;color:white;text-align:center;padding:20px;margin-top:30px
+}
+
+/* MOBILE */
+@media(max-width:768px){
+  nav ul{
+    position:absolute;top:60px;right:0;background:#ff4d6d;
+    flex-direction:column;width:200px;padding:15px;display:none
+  }
+  nav ul.show{display:flex}
+  .hamburger{display:block}
+  .hero h1{font-size:28px}
+}
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav>
+  <h2>🍰 Sweet Oven</h2>
+  <div class="hamburger" onclick="toggleMenu()">☰</div>
+  <ul id="menu">
+    <li><a href="#">Home</a></li>
+    <li><a href="#cakes">Cakes</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div>
+    <h1>Freshly Baked Happiness 🎂</h1>
+    <p>Custom cakes for birthdays, weddings, and special moments</p>
+    <button onclick="orderNow()">Order Now</button>
+  </div>
+</section>
+
+<!-- CAKES -->
+<section class="section" id="cakes">
+<h2>Our Signature Cakes</h2>
+<div class="grid">
+
+<div class="card">
+<img src="https://cdn.pixabay.com/photo/2017/05/07/08/56/cake-2290440_1280.jpg">
+<h3>Chocolate Truffle</h3>
+<p>Rich chocolate layered cake with creamy ganache.</p>
+<button onclick="buy('Chocolate Truffle')">Order</button>
+</div>
+
+<div class="card">
+<img src="https://cdn.pixabay.com/photo/2016/11/29/09/32/cake-1869227_1280.jpg">
+<h3>Red Velvet</h3>
+<p>Classic red velvet with smooth cream cheese frosting.</p>
+<button onclick="buy('Red Velvet')">Order</button>
+</div>
+
+<div class="card">
+<img src="https://cdn.pixabay.com/photo/2017/06/02/18/24/cake-2368076_1280.jpg">
+<h3>Strawberry Bliss</h3>
+<p>Fresh strawberry cream cake loved by kids.</p>
+<button onclick="buy('Strawberry Bliss')">Order</button>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1606313564200-e75d5e30476c?q=80&w=800">
+<h3>Black Forest</h3>
+<p>Chocolate sponge layered with cherries and whipped cream.</p>
+<button onclick="buy('Black Forest')">Order</button>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?q=80&w=800">
+<h3>Butterscotch</h3>
+<p>Crunchy caramel butterscotch delight.</p>
+<button onclick="buy('Butterscotch')">Order</button>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1587248720327-8eb72564be1e?q=80&w=800">
+<h3>Custom Theme Cake</h3>
+<p>Personalized cakes for birthdays and anniversaries.</p>
+<button onclick="buy('Custom Cake')">Order</button>
+</div>
+
+</div>
+</section>
+
+<!-- ABOUT -->
+<section class="section" id="about">
+<h2>About Our Bakery</h2>
+<div class="about">
+We are a home-style bakery passionate about crafting beautiful and delicious cakes using premium ingredients. Our bakers combine traditional recipes with modern designs to create unforgettable desserts. From simple celebrations to grand weddings, we make every occasion sweeter.
+<br><br>
+✔ 100% Fresh Ingredients<br>
+✔ Custom Designs Available<br>
+✔ Same Day Delivery
+</div>
+</section>
+
+<!-- FEATURES -->
+<section class="section">
+<h2>Why Choose Us</h2>
+<div class="features">
+<div class="feature-box">🎂 100+ Cake Designs</div>
+<div class="feature-box">🚚 Fast Home Delivery</div>
+<div class="feature-box">💖 Made With Love</div>
+<div class="feature-box">🧁 Eggless Options</div>
+</div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="section" id="reviews">
+<h2>Customer Reviews</h2>
+<div class="testimonial">⭐️⭐️⭐️⭐️⭐️ Best cake in town! Super soft and tasty.</div>
+<div class="testimonial">Loved the custom birthday cake. Beautiful design!</div>
+<div class="testimonial">Delivery was fast and cake was fresh. Highly recommend.</div>
+</section>
+
+<!-- CONTACT -->
+<section class="section" id="contact">
+<h2>Contact Us</h2>
+<form onsubmit="sendMsg(event)">
+<input placeholder="Your Name" required>
+<input placeholder="Phone Number" required>
+<textarea placeholder="Your Message"></textarea>
+<button style="background:#ff4d6d;color:white;padding:10px;border:none;border-radius:6px">Send Message</button>
+</form>
+</section>
+
+<!-- FOOTER -->
+<footer>
+<p>© 2026 Sweet Oven Bakery | Made with ❤️</p>
+</footer>
+
+<script>
+function toggleMenu(){
+  document.getElementById('menu').classList.toggle('show');
+}
+
+function buy(cake){
+  alert('Order placed for ' + cake + ' 🎉');
+}
+
+function orderNow(){
+  window.scrollTo({top:700,behavior:'smooth'});
+}
+
+function sendMsg(e){
+  e.preventDefault();
+  alert('Message sent successfully 💌');
+}
+</script>
+
+</body>
+</html>
